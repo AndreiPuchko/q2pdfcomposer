@@ -532,6 +532,8 @@ class Q2PdfComposer(QWidget):
         self.pdf = None
         self.dpi = dpi
 
+        self._last_opened_folder = os.path.expanduser("~/Desktop")
+
         self.source_preview_pages = SourcePages(self)
         self.composed_preview_pages = []
         self.composed_page_sources = []
@@ -755,9 +757,12 @@ class Q2PdfComposer(QWidget):
         return frame
 
     def open_file(self):
-        file_name = QFileDialog.getOpenFileName(caption="Open PDF file", filter="PDF (*.PDF)")[0]
+        file_name = QFileDialog.getOpenFileName(
+            caption="Open PDF file", directory=self._last_opened_folder, filter="PDF (*.PDF)"
+        )[0]
         if file_name:
             self.pdf_file = file_name
+            self._last_opened_folder = os.path.dirname(file_name)
 
     @staticmethod
     def dropped_pdf_path(mime_data):
